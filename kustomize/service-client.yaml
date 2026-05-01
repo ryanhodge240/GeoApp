@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: geo-client
+  namespace: geo-app
+spec:
+  selector:
+    app: geo-client
+  ports:
+    - port: 80
+      targetPort: 80

@@ -1,0 +1,27 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: geo-route
+  namespace: geo-app
+spec:
+  hostnames:
+    - geo.lan
+  parentRefs:
+    - name: traefik-gateway
+      namespace: traefik
+      sectionName: websecure-lan
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api
+      backendRefs:
+        - name: geo-server
+          port: 3000
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: geo-client
+          port: 80

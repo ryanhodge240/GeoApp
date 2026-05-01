@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: geo-server
+  namespace: geo-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: geo-server
+  template:
+    metadata:
+      labels:
+        app: geo-server
+    spec:
+      containers:
+        - name: geo-server
+          image: ghcr.io/ryanhodge240/geo-app-server:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "200m"
+      imagePullSecrets:
+        - name: geo-registry-secret
