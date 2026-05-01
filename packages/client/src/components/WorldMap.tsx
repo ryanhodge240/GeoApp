@@ -145,15 +145,15 @@ export function WorldMap({ mode, onCountryClick, onCapitalClick, colorOverrides 
         <ZoomableGroup
           zoom={position.zoom}
           center={position.coordinates}
-          onMoveEnd={pos =>
-            setPosition({ coordinates: pos.coordinates as [number, number], zoom: pos.zoom })
+          onMoveEnd={(pos: { coordinates: [number, number]; zoom: number }) =>
+            setPosition({ coordinates: pos.coordinates, zoom: pos.zoom })
           }
         >
           <Geographies geography={GEO_URL}>
-            {({ geographies }) => (
+            {({ geographies }: { geographies: any[] }) => (
               <>
                 {/* Country polygons */}
-                {geographies.map(geo => {
+                {geographies.map((geo: any) => {
                   const numId = String(geo.id)
                   const fill = getFill(numId)
                   const hoverFill = getHoverFill(numId)
@@ -187,7 +187,7 @@ export function WorldMap({ mode, onCountryClick, onCapitalClick, colorOverrides 
 
                 {/* Country name labels — practice mode only */}
                 {showLabels &&
-                  geographies.map(geo => {
+                  geographies.map((geo: any) => {
                     const country = countryByNumericId.get(String(geo.id))
                     if (!country) return null
                     const centroid = geoCentroid(geo as unknown as Feature)
